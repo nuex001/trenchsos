@@ -1,0 +1,4 @@
+int font inter_bold 0x0
+int font inter_medium 0x0
+int font inter_semibold 0x0
+int font space_grotesk_bold 0x0

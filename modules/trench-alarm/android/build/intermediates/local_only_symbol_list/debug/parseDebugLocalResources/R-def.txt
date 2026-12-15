@@ -1,0 +1,6 @@
+R_DEF: Internal format may change without notice
+local
+font inter_bold
+font inter_medium
+font inter_semibold
+font space_grotesk_bold

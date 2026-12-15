@@ -1,0 +1,5 @@
+expo.modules.trenchalarm
+font inter_bold
+font inter_medium
+font inter_semibold
+font space_grotesk_bold

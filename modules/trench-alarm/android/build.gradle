@@ -1,0 +1,37 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.trenchalarm'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.trenchalarm"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+dependencies {
+  // Extends expo-notifications' Firebase service so alarms are handled natively,
+  // even when the app process is dead.
+  // SDK 58 ships expo-notifications prebuilt (local maven repo); use the source project if present.
+  def notificationsProject = rootProject.findProject(':expo-notifications')
+  if (notificationsProject != null) {
+    implementation notificationsProject
+  } else {
+    def pkg = new groovy.json.JsonSlurper().parse(
+      new File(providers.exec {
+        workingDir(rootDir)
+        commandLine('node', '--print', "require.resolve('expo-notifications/package.json')")
+      }.standardOutput.asText.get().trim())
+    )
+    implementation "host.exp.exponent:expo.modules.notifications:${pkg.version}"
+  }
+  implementation 'com.google.firebase:firebase-messaging:25.0.1'
+  // OkHttpClientProvider (and OkHttp) for TrenchNetworkPackage.
+  implementation 'com.facebook.react:react-android'
+  implementation "androidx.core:core-ktx:1.17.0"
+}

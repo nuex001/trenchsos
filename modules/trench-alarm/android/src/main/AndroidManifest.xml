@@ -1,0 +1,32 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Lets the alarm take over the lock screen (Android 14+: user-granted). -->
+  <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+  <application>
+    <!-- Higher priority than expo-notifications' service (-1): sees every FCM
+         message first, handles alarms, passes everything else to Expo. -->
+    <service
+      android:name="expo.modules.trenchalarm.TrenchMessagingService"
+      android:exported="false">
+      <intent-filter android:priority="10">
+        <action android:name="com.google.firebase.MESSAGING_EVENT" />
+      </intent-filter>
+    </service>
+
+    <activity
+      android:name="expo.modules.trenchalarm.AlarmActivity"
+      android:exported="false"
+      android:excludeFromRecents="true"
+      android:launchMode="singleTask"
+      android:taskAffinity="expo.modules.trenchalarm.alarm"
+      android:showWhenLocked="true"
+      android:turnScreenOn="true"
+      android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+
+    <receiver
+      android:name="expo.modules.trenchalarm.AlarmActionReceiver"
+      android:exported="false" />
+  </application>
+</manifest>

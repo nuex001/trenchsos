@@ -1,0 +1,68 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="expo.modules.trenchalarm" >
+4
+5    <uses-sdk android:minSdkVersion="24" />
+5-->INJECTED
+5-->INJECTED
+6    <!-- Lets the alarm take over the lock screen (Android 14+: user-granted). -->
+7    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+7-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:3:3-79
+7-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:3:20-76
+8    <uses-permission android:name="android.permission.VIBRATE" />
+8-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:4:3-64
+8-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:4:20-61
+9    <uses-permission android:name="android.permission.WAKE_LOCK" />
+9-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:5:3-66
+9-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:5:20-63
+10
+11    <application>
+11-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:7:3-31:17
+12
+13        <!--
+14         Higher priority than expo-notifications' service (-1): sees every FCM
+15         message first, handles alarms, passes everything else to Expo.
+16        -->
+17        <service
+17-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:10:5-16:15
+18            android:name="expo.modules.trenchalarm.TrenchMessagingService"
+18-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:11:7-69
+19            android:exported="false" >
+19-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:12:7-31
+20            <intent-filter android:priority="10" >
+20-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:13:7-15:23
+20-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:13:22-43
+21                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+21-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:14:9-70
+21-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:14:17-67
+22            </intent-filter>
+23        </service>
+24
+25        <activity
+25-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:18:5-26:73
+26            android:name="expo.modules.trenchalarm.AlarmActivity"
+26-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:19:7-60
+27            android:excludeFromRecents="true"
+27-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:21:7-40
+28            android:exported="false"
+28-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:20:7-31
+29            android:launchMode="singleTask"
+29-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:22:7-38
+30            android:showWhenLocked="true"
+30-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:24:7-36
+31            android:taskAffinity="expo.modules.trenchalarm.alarm"
+31-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:23:7-60
+32            android:theme="@android:style/Theme.Material.Light.NoActionBar"
+32-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:26:7-70
+33            android:turnScreenOn="true" />
+33-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:25:7-34
+34
+35        <receiver
+35-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:28:5-30:34
+36            android:name="expo.modules.trenchalarm.AlarmActionReceiver"
+36-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:29:7-66
+37            android:exported="false" />
+37-->C:\sos\client\modules\trench-alarm\android\src\main\AndroidManifest.xml:30:7-31
+38    </application>
+39
+40</manifest>
