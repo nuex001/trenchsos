@@ -636,6 +636,19 @@ app.post(
   }),
 );
 
+// Errors from body parsing. A phone that drops off a slow network mid-request
+// ('request.aborted') is routine: one quiet line, not a stack trace.
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  if (err?.type === 'request.aborted') {
+    console.log(`ABORTED ${req.method} ${req.path} (client disconnected after ${err.received}/${err.expected} bytes)`);
+    return;
+  }
+  const status = err?.status ?? err?.statusCode ?? 500;
+  if (status >= 500) console.error(err);
+  if (!res.headersSent) res.status(status).json({ error: status >= 500 ? 'server error' : 'bad request' });
+});
+
 const PORT = Number(process.env.PORT ?? 5000);
 // 0.0.0.0 so a phone on the same Wi-Fi can reach it.
 const httpServer = app.listen(PORT, '0.0.0.0', () =>
