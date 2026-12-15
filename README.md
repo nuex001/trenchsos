@@ -20,7 +20,7 @@ trenchSOS is an Android app for memecoin traders. Paste any Solana token address
   - top-10 holder share
   - 24h volume
   - 24h move
-  - GeckoTerminal trust score
+  - Terminal trust score
   - pool count
 - **Price alerts that actually wake you.** Set an up, down or either-way move. The server watches the live price stream, and when the move hits, the phone gets a high-priority push and shows a full-screen alarm with a sound you choose. It works with the app closed.
 - **Squads.** Create a squad with an invite code, call a token to everyone, and set squad alerts that ring every member's phone.
