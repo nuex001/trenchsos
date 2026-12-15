@@ -38,6 +38,10 @@ let retryDelay = RETRY_MIN_MS;
 const saved = new Map(); // `${collection}:${_id}` → hash of what the database holds
 
 export const storeKind = URI ? `mongodb (${DB_NAME})` : 'data.json';
+// Hosted containers lose local files on every deploy/restart: everything would vanish.
+if (!URI && process.env.NODE_ENV === 'production') {
+  console.warn('WARNING: MONGODB_URI is not set; data.json does not survive restarts on a host.');
+}
 
 const hash = (doc) => createHash('sha1').update(JSON.stringify(doc)).digest('base64');
 

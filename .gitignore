@@ -3,3 +3,8 @@ node_modules
 data.json
 data.json.tmp
 firebase-service-account.json
+
+# never commit secrets
+.env.*
+!.env.example
+*.pem

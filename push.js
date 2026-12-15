@@ -31,9 +31,22 @@ const KEY_PATH = process.env.FIREBASE_SERVICE_ACCOUNT ?? new URL('./firebase-ser
 let messaging = null;
 export let pushStatus = 'off: no firebase-service-account.json';
 
+/**
+ * Service-account credentials. On a host, secrets are environment variables, not files:
+ * FIREBASE_SERVICE_ACCOUNT_JSON holds the file's contents (raw JSON or base64).
+ * Locally, the file next to this one is used.
+ */
+function loadServiceAccount() {
+  const inline = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim();
+  if (inline) {
+    return JSON.parse(inline.startsWith('{') ? inline : Buffer.from(inline, 'base64').toString('utf8'));
+  }
+  return existsSync(KEY_PATH) ? JSON.parse(readFileSync(KEY_PATH, 'utf8')) : null;
+}
+
 try {
-  if (existsSync(KEY_PATH)) {
-    const account = JSON.parse(readFileSync(KEY_PATH, 'utf8'));
+  const account = loadServiceAccount();
+  if (account) {
     initializeApp({ credential: cert(account) });
     messaging = getMessaging();
     pushStatus = `on (project ${account.project_id})`;

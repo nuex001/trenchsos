@@ -17,5 +17,8 @@
     "firebase-admin": "^14.6.0",
     "mongodb": "^7.10.0",
     "ws": "^8.23.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
