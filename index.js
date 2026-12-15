@@ -158,6 +158,8 @@ const bearer = (req) => req.get('authorization')?.match(/^Bearer (\S+)$/)?.[1] ?
 function requireUser(req, res) {
   const user = userForToken(bearer(req));
   if (!user) {
+    // A token that was sent but isn't known signs the app out: log it (never the token).
+    if (bearer(req)) console.log(`AUTH rejected ${req.method} ${req.path}: session unknown or expired`);
     res.status(401).json({ error: 'sign in with your wallet', code: 'auth' });
     return null;
   }
