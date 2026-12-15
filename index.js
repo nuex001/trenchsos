@@ -140,8 +140,15 @@ feed.connect();
  * Caller must have retained the mint so the stream is subscribed.
  */
 async function referencePrice(mint) {
-  const q = await feed.waitForQuote(mint);
-  return q?.price ?? getPriceOnce(mint); // REST only if the stream has nothing for this token
+  const now = feed.quote(mint);
+  if (now) return now.price;
+  // A token the stream just subscribed to can take seconds to tick: ask REST at
+  // the same time and use whichever answers first.
+  const stream = feed.waitForQuote(mint).then((q) => q?.price ?? null);
+  const rest = getPriceOnce(mint).catch(() => null);
+  const first = await Promise.race([stream, rest]);
+  if (first != null) return first;
+  return (await stream) ?? (await rest) ?? getPriceOnce(mint); // last call surfaces the real error
 }
 
 // ── helpers ────────────────────────────────────────────────
